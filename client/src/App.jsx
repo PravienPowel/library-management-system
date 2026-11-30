@@ -1,13 +1,34 @@
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import SpaceBookingPage from "./pages/SpaceBookingPage.jsx";
+import LoginPage from "./pages/LoginPage.jsx";
+import RegisterPage from "./pages/RegisterPage.jsx";
 import { Routes, Route } from "react-router-dom";
+import ReadingListPage from "./pages/ReadingListPage.jsx";
+import { ReadingListProvider } from "./context/ReadingListContext.jsx";
+import Navbar from "./components/Navbar.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import BookDetail from "./pages/BookDetail.jsx";
 
 function App() {
   return (
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/books/:id" element={<BookDetail />} />
-    </Routes>
+    <ReadingListProvider>
+      <Navbar />
+      <Routes>
+        <Route
+          path="/book-space"
+          element={
+            <ProtectedRoute>
+              <SpaceBookingPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/" element={<HomePage />} />
+        <Route path="/books/:id" element={<BookDetail />} />
+        <Route path="/reading-list" element={<ReadingListPage />} />
+      </Routes>
+    </ReadingListProvider>
   );
 }
 
